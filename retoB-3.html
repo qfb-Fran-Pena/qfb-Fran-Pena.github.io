@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto B · N3 Diseñar el pipeline · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto B · Revisión de literatura · Nivel 3</div>
+<h1>Diseñar el pipeline de vigilancia de literatura</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Nivel 1</span><span class="t">Leer resultados</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l2"><span class="n">Nivel 2</span><span class="t">Filtrar y clasificar</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l3"><span class="n">Estás aquí · Nivel 3</span><span class="t">Diseñar</span><span class="d">Trazar el flujo completo con control humano y métrica de valor.</span></div>
+</div>
+<p class="lead">El entregable ejecutivo del Reto B: un pipeline de vigilancia de literatura que tu organización podría operar, de la fuente a la decisión.</p>
+
+<h2>El flujo, paso a paso</h2>
+<div class="cards c3">
+  <div class="card"><span class="num">1</span><h4>Fuente</h4><p>PubMed (E-utilities), bases de literatura suscritas o alertas. Definir términos y periodicidad.</p></div>
+  <div class="card"><span class="num">2</span><h4>Recuperación</h4><p>Scraping estructurado o API. Salida: títulos y abstracts normalizados.</p></div>
+  <div class="card"><span class="num">3</span><h4>Clasificación NLP</h4><p>Modelo asigna tipo de artículo y relevancia FV. Salida revisable.</p></div>
+  <div class="card"><span class="num">4</span><h4>Triage</h4><p>Matriz tipo × relevancia → cola de revisión priorizada.</p></div>
+  <div class="card"><span class="num">5</span><h4>Control humano</h4><p>El farmacovigilante confirma, corrige y documenta cada decisión.</p></div>
+  <div class="card"><span class="num">6</span><h4>Valor</h4><p>Métrica: tiempo de cribado ahorrado, casos graves no perdidos, % de precisión del triage.</p></div>
+</div>
+
+<div class="callout key"><span class="tag">El control es el corazón</span>
+<p>En literatura, igual que en señales, la IA <strong>prioriza la cola de lectura</strong>; no decide qué es relevante para seguridad. El paso 5 — revisión humana documentada — es lo que hace el pipeline defendible ante una auditoría.</p></div>
+
+<h2>Trazabilidad: la pregunta de oro</h2>
+<p>Para cada artículo que el sistema descarta, ¿puedes reconstruir <strong>por qué</strong> se descartó y <strong>quién</strong> lo validó? Si la respuesta es sí, tienes un pipeline auditable. Si es no, tienes una caja negra.</p>
+
+<div class="quiz" id="qb3">
+  <div class="q">¿Cuál es la métrica de valor más alineada con la misión de farmacovigilancia para este pipeline?</div>
+  <button class="opt">Número total de artículos procesados por hora.</button>
+  <button class="opt">Casos graves relevantes correctamente escalados a revisión (sensibilidad sobre lo que importa).</button>
+  <button class="opt">Cuántos artículos descarta el modelo solo.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="callout warn"><span class="tag">Entregable final del taller</span>
+<p>Presenta tu pipeline en el pitch de 3 minutos: <strong>fuente → recuperación → clasificación → triage → control → valor</strong>. Señala explícitamente dónde interviene la persona y cómo medirías el beneficio. Eso es implementar IA con calidad, trazabilidad y juicio.</p></div>
+
+<div class="pagenav"><a href="retoB-2.html"><div class="dir">Anterior</div><div class="ttl">← Nivel 2: Filtrar y clasificar</div></a><a class="next" href="index.html"><div class="dir">Siguiente</div><div class="ttl">Volver al inicio →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+quiz(document.getElementById('qb3'),1,'Correcto. La métrica de valor debe reflejar la misión: que los casos graves relevantes lleguen a revisión humana. El volumen procesado es un medio, no el fin.');
+</script>
+</body></html>

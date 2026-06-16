@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Del dato a la señal · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Nivelación estadística · 1 de 3</div>
+<h1>Del dato a la señal</h1>
+<p class="lead">Antes de medir nada, conviene tener una intuición clara: ¿qué significa que un evento adverso "aparezca más de lo esperado"? Este es el punto de partida de toda la detección de señales.</p>
+
+<h2>El problema en una frase</h2>
+<p>La farmacovigilancia recibe miles de reportes espontáneos. La mayoría son ruido; unos pocos esconden una asociación real entre un fármaco y un evento adverso. La estadística de señales nos ayuda a <strong>ordenar la lista</strong>: poner arriba lo que más merece revisión humana.</p>
+
+<div class="callout key"><span class="tag">Idea clave</span>
+<p>Una "señal" no es una verdad. Es una <strong>hipótesis priorizada</strong>: el dato sugiere que vale la pena investigar este par fármaco–evento. La confirmación viene después, con criterio y evidencia.</p></div>
+
+<h2>Esperado vs. observado</h2>
+<p>Toda la idea se reduce a comparar lo que <em>observamos</em> con lo que <em>esperaríamos por azar</em> si el fármaco y el evento no tuvieran relación. Mueve el deslizador para ver cómo cambia la diferencia.</p>
+
+<div class="widget">
+  <div class="wtitle">Observado contra esperado</div>
+  <div class="whelp">Para un evento, comparamos cuántos reportes vemos en un fármaco frente a lo que se esperaría dado el total.</div>
+  <div class="ctrl"><label>Reportes observados</label>
+    <input type="range" id="s1obs" min="5" max="200" value="60">
+    <span class="val" id="s1obsv">60</span></div>
+  <div class="statgrid">
+    <div class="stat"><div class="v" id="s1exp">—</div><div class="l">Esperado (azar)</div></div>
+    <div class="stat"><div class="v" id="s1ratio">—</div><div class="l">Observado / esperado</div></div>
+    <div class="stat"><div class="v" id="s1read">—</div><div class="l">Lectura</div></div>
+  </div>
+  <div id="s1plot" style="height:300px"></div>
+</div>
+
+<h2>De dónde salen los reportes</h2>
+<p>En este taller usamos dos fuentes. La primera es <strong>openFDA</strong>, la API pública de la FDA que expone los reportes de FAERS. La segunda es un <strong>sandbox preparado</strong>: un conjunto pequeño y simulado, seguro y reproducible, que usaremos en los retos.</p>
+
+<details class="summary"><summary>Ver cómo se consulta openFDA (referencia, no es necesario ejecutarlo)</summary>
+<div class="code"><span class="c"># Conteo de reportes de un evento para un fármaco — API pública openFDA</span>
+<span class="k">GET</span> https://api.fda.gov/drug/event.json
+   ?search=patient.drug.medicinalproduct:"FARMACO"
+   +AND+patient.reaction.reactionmeddrapt:"EVENTO"
+   &count=receivedate
+
+<span class="c"># Devuelve conteos agregados. No hay datos de pacientes identificables.</span></div>
+<p>El punto del taller no es escribir esta consulta, sino entender que detrás de cada número hay reportes acumulados — con duplicados, subreporte y sesgos.</p></details>
+
+<div class="callout warn"><span class="tag">Cuidado</span>
+<p>openFDA <strong>no tiene denominador</strong>: no sabemos cuántas personas tomaron el fármaco. Por eso no se puede calcular incidencia ni riesgo absoluto, solo desproporcionalidad relativa entre reportes.</p></div>
+
+<h2>Pon a prueba la intuición</h2>
+<div class="quiz" id="q1">
+  <div class="q">Un par fármaco–evento tiene una razón observado/esperado de 8. ¿Qué conclusión es correcta?</div>
+  <button class="opt">Hay una relación causal confirmada entre el fármaco y el evento.</button>
+  <button class="opt">El par merece revisión prioritaria, pero aún no es una señal confirmada.</button>
+  <button class="opt">Es ruido; las razones altas siempre son artefactos.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="pagenav"><a href="index.html"><div class="dir">Anterior</div><div class="ttl">← Bienvenida</div></a><a class="next" href="stats-2.html"><div class="dir">Siguiente</div><div class="ttl">La tabla 2×2 y ROR/PRR →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+const obs=document.getElementById('s1obs'),obsv=document.getElementById('s1obsv');
+const EXP=18; // esperado fijo didáctico
+function s1(){
+  const o=+obs.value; obsv.textContent=o;
+  const ratio=(o/EXP);
+  document.getElementById('s1exp').textContent=EXP;
+  document.getElementById('s1ratio').textContent=ratio.toFixed(1)+'×';
+  const r=document.getElementById('s1read');
+  r.textContent = ratio<1.5?'Sin señal' : ratio<3?'Vigilar' : 'Prioritario';
+  r.style.color = ratio<1.5?'#0E9F6E' : ratio<3?'#C27803' : '#C0392B';
+  PLOT('s1plot',[{x:['Esperado','Observado'],y:[EXP,o],type:'bar',
+    marker:{color:['#cfd8ec','#2B4A9D']}}],
+    {margin:{t:10,r:10,b:30,l:40},yaxis:{title:'Reportes'},
+     font:{family:'Lato'},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)'},
+    {displayModeBar:false,responsive:true});
+}
+obs.oninput=s1; s1();
+quiz(document.getElementById('q1'),1,'Exacto. Una razón alta dispara la revisión, pero la causalidad se evalúa después con criterio y evidencia. La desproporcionalidad es una hipótesis, no una conclusión.');
+</script>
+</body></html>

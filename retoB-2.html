@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto B · N2 Filtrar y clasificar · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto B · Revisión de literatura · Nivel 2</div>
+<h1>Filtrar y clasificar</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Nivel 1</span><span class="t">Leer resultados</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l2"><span class="n">Estás aquí · Nivel 2</span><span class="t">Filtrar y clasificar</span><span class="d">Aplicar criterios y ver cómo cambia el lote a revisar.</span></div>
+  <div class="lvlpill l3"><span class="n">Nivel 3</span><span class="t">Diseñar</span><span class="d">Trazar el pipeline completo.</span></div>
+</div>
+<p class="lead">Un triage útil reduce el ruido sin perder lo relevante — exactamente el mismo balance de sensibilidad y especificidad de la nivelación, ahora aplicado a literatura.</p>
+
+<div class="widget">
+  <div class="wtitle">Filtros de triage</div>
+  <div class="whelp">Activa criterios y observa cuántos artículos quedan para revisión humana.</div>
+  <div class="ctrl" style="gap:20px">
+    <label style="min-width:auto"><input type="checkbox" id="fCaso" checked> Casos y series</label>
+    <label style="min-width:auto"><input type="checkbox" id="fAlta" checked> Solo relevancia alta</label>
+    <label style="min-width:auto"><input type="checkbox" id="fEnsayo"> Incluir ensayos/estudios</label>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><div class="v" id="bKeep">—</div><div class="l">A revisar</div></div>
+    <div class="stat"><div class="v" id="bDrop">—</div><div class="l">Descartados</div></div>
+    <div class="stat"><div class="v" id="bMiss">—</div><div class="l">Graves perdidos</div></div>
+  </div>
+  <div id="bFiltered"></div>
+</div>
+
+<div class="callout key"><span class="tag">El mismo dilema</span>
+<p>Si filtras de más, pierdes casos graves (falsos negativos). Si filtras de menos, tu equipo se ahoga en artículos irrelevantes (falsos positivos). El triage asistido por IA <strong>propone</strong>; tú ajustas el criterio.</p></div>
+
+<div class="quiz" id="qb2">
+  <div class="q">Al activar "solo relevancia alta" pierdes una revisión sistemática de seguridad. ¿Es aceptable?</div>
+  <button class="opt">Nunca; hay que leer todo.</button>
+  <button class="opt">Depende: una revisión de seguridad puede tener relevancia media-alta y conviene no excluirla por defecto. El criterio se calibra.</button>
+  <button class="opt">Sí, las revisiones nunca importan.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="callout warn"><span class="tag">Entregable de nivel</span>
+<p>Define tu <strong>regla de triage</strong>: qué combinación de tipo + relevancia entra a revisión humana en tu organización, y justifica el balance.</p></div>
+
+<div class="pagenav"><a href="retoB-1.html"><div class="dir">Anterior</div><div class="ttl">← Nivel 1: Leer resultados</div></a><a class="next" href="retoB-3.html"><div class="dir">Siguiente</div><div class="ttl">Nivel 3: Diseñar el pipeline →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+window.LIT = [
+ {id:"PMID-1",titulo:"Lesión hepática aguda asociada a Hepatozol: reporte de caso",tipo:"Caso",pv:"Alta",fuente:"Hepatology Reports"},
+ {id:"PMID-2",titulo:"Eficacia de Hepatozol en hepatopatía crónica: ensayo fase III",tipo:"Ensayo",pv:"Baja",fuente:"J Clin Pharm"},
+ {id:"PMID-3",titulo:"Serie de 7 casos de prolongación QT con Cardiolex",tipo:"Serie",pv:"Alta",fuente:"Cardiac Safety J"},
+ {id:"PMID-4",titulo:"Revisión sistemática de seguridad cardiovascular de Cardiolex",tipo:"Revisión",pv:"Media",fuente:"Drug Safety Rev"},
+ {id:"PMID-5",titulo:"Síndrome serotoninérgico tras combinar Neurofen-X e ISRS",tipo:"Caso",pv:"Alta",fuente:"Neuropharm Letters"},
+ {id:"PMID-6",titulo:"Farmacocinética poblacional de Neurofen-X en adultos",tipo:"Estudio",pv:"Baja",fuente:"Clin Pharmacokinet"},
+ {id:"PMID-7",titulo:"Acidosis láctica fatal en paciente con Gluconil y ERC",tipo:"Caso",pv:"Alta",fuente:"Diabetes Care Rep"},
+ {id:"PMID-8",titulo:"Adherencia a Gluconil en atención primaria",tipo:"Estudio",pv:"Baja",fuente:"Prim Care Diab"},
+ {id:"PMID-9",titulo:"Necrólisis epidérmica tóxica por Dermaclear: dos casos",tipo:"Serie",pv:"Alta",fuente:"Dermatol Safety"},
+ {id:"PMID-10",titulo:"Mecanismo de acción de Dermaclear: revisión preclínica",tipo:"Revisión",pv:"Baja",fuente:"Mol Pharmacol"},
+ {id:"PMID-11",titulo:"Fracturas atípicas de fémur y Osteoval: cohorte retrospectiva",tipo:"Estudio",pv:"Alta",fuente:"Bone J"},
+ {id:"PMID-12",titulo:"Coste-efectividad de Osteoval frente a alternativas",tipo:"Estudio",pv:"Baja",fuente:"Pharmacoeconomics"},
+ {id:"PMID-13",titulo:"Hemorragia digestiva alta asociada a Gastropan: reporte",tipo:"Caso",pv:"Alta",fuente:"GI Safety Rep"},
+ {id:"PMID-14",titulo:"Encuesta de satisfacción de pacientes con Gastropan",tipo:"Otro",pv:"Baja",fuente:"Patient Exp J"}
+];
+
+function b2(){
+  const caso=document.getElementById('fCaso').checked;
+  const alta=document.getElementById('fAlta').checked;
+  const ens=document.getElementById('fEnsayo').checked;
+  let keep=LIT.filter(a=>{
+    let ok=false;
+    if(caso && (a.tipo==='Caso'||a.tipo==='Serie')) ok=true;
+    if(ens && (a.tipo==='Ensayo'||a.tipo==='Estudio'||a.tipo==='Revisión')) ok=true;
+    if(alta && a.pv!=='Alta') ok=ok && false;
+    return ok;
+  });
+  const graves=LIT.filter(a=>a.pv==='Alta');
+  const missed=graves.filter(a=>!keep.includes(a)).length;
+  document.getElementById('bKeep').textContent=keep.length;
+  document.getElementById('bDrop').textContent=LIT.length-keep.length;
+  const mm=document.getElementById('bMiss'); mm.textContent=missed;
+  mm.style.color=missed>0?'#C0392B':'#0E9F6E';
+  document.getElementById('bFiltered').innerHTML= keep.length?
+    '<table class="dt"><tr><th>Título</th><th>Tipo</th><th>Relevancia</th></tr>'
+    +keep.map(a=>`<tr><td>${a.titulo}</td><td>${a.tipo}</td><td>${a.pv}</td></tr>`).join('')+'</table>'
+    : '<p style="color:var(--muted)">Ningún artículo pasa los filtros actuales.</p>';
+}
+['fCaso','fAlta','fEnsayo'].forEach(i=>document.getElementById(i).onchange=b2); b2();
+quiz(document.getElementById('qb2'),1,'Correcto. El triage es calibrable: una revisión sistemática de seguridad puede ser muy valiosa. Por eso los filtros automáticos se ajustan con criterio FV, no se aplican a ciegas.');
+</script>
+</body></html>

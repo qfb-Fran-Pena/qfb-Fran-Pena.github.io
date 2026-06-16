@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto A · N2 Cuantificar · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto A · Detección de señales · Nivel 2</div>
+<h1>Cuantificar una señal</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Nivel 1</span><span class="t">Explorar</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l2"><span class="n">Estás aquí · Nivel 2</span><span class="t">Cuantificar</span><span class="d">Elige un par y observa cómo se forman sus medidas.</span></div>
+  <div class="lvlpill l3"><span class="n">Nivel 3</span><span class="t">Evaluar</span><span class="d">Comparar contra un modelo.</span></div>
+</div>
+<p class="lead">Ahora sí entramos a los números — pero sin programar. Elige un par del sandbox y mira cómo se construyen el ROR, el PRR y su intervalo de confianza a partir de la tabla 2×2.</p>
+
+<div class="widget">
+  <div class="wtitle">Banco de señales</div>
+  <div class="whelp">Elige un par fármaco–evento del sandbox.</div>
+  <div class="ctrl"><label>Par</label><select id="aSel" style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);font-family:var(--body)"></select></div>
+  <div id="a2grid" class="statgrid"></div>
+  <div id="a2flag" style="font-family:var(--head);font-weight:700;text-align:center;padding:10px;border-radius:8px;margin:8px 0"></div>
+  <div id="a2plot" style="height:280px"></div>
+</div>
+
+<div class="callout key"><span class="tag">Qué observar</span>
+<p>Compara dos pares: uno con muchos reportes y otro con pocos. Verás que el de pocos reportes puede tener un ROR alto pero un <strong>intervalo de confianza enorme</strong> — esa es la incertidumbre que aprendiste en la nivelación.</p></div>
+
+<h2>Reto de cuantificación</h2>
+<div class="quiz" id="qa2">
+  <div class="q">Encuentra el par con el PRR más alto del sandbox. ¿Cuál es?</div>
+  <button class="opt">Hepatozol + Lesión hepática</button>
+  <button class="opt">Gluconil + Acidosis láctica</button>
+  <button class="opt">Inmunova + Fatiga</button>
+  <div class="fb"></div>
+</div>
+
+<div class="callout warn"><span class="tag">Entregable de nivel</span>
+<p>Para tu par elegido, escribe una línea de interpretación: "<em>El par X muestra ROR = __ (IC95% __–__), lo que sugiere revisión prioritaria / vigilancia porque ___</em>".</p></div>
+
+<div class="pagenav"><a href="retoA-1.html"><div class="dir">Anterior</div><div class="ttl">← Nivel 1: Explorar</div></a><a class="next" href="retoA-3.html"><div class="dir">Siguiente</div><div class="ttl">Nivel 3: Evaluar →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<script src="data/sandbox.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const sel=document.getElementById('aSel');
+SANDBOX.pairs.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${p.drug} + ${p.event}`;sel.appendChild(o);});
+function a2(){
+  const p=SANDBOX.pairs[+sel.value];
+  const d=SANDBOX.total_reports-p.a-p.b-p.c;
+  const m=disproportionality(p.a,p.b,p.c,d); m.a=p.a;
+  document.getElementById('a2grid').innerHTML=
+    `<div class="stat"><div class="v">${p.a}</div><div class="l">Reportes (a)</div></div>
+     <div class="stat"><div class="v">${m.ror.toFixed(1)}</div><div class="l">ROR</div></div>
+     <div class="stat"><div class="v">${m.rorLo.toFixed(1)}–${m.rorHi.toFixed(1)}</div><div class="l">IC95% ROR</div></div>
+     <div class="stat"><div class="v">${m.prr.toFixed(1)}</div><div class="l">PRR</div></div>
+     <div class="stat"><div class="v">${m.ic.toFixed(1)}</div><div class="l">IC (bayes)</div></div>`;
+  const f=document.getElementById('a2flag');
+  if(signalFlag(m)){f.textContent='⚑ Señal candidata — revisión prioritaria';f.style.background='#FBECEC';f.style.color='#C0392B';}
+  else{f.textContent='Sin señal por el criterio combinado — vigilar';f.style.background='#E6F6EF';f.style.color='#0a6b48';}
+  PLOT('a2plot',[{x:['a','b','c'],y:[p.a,p.b,p.c],type:'bar',
+    marker:{color:['#2B4A9D','#9bb0e0','#cfd8ec']},
+    text:['par','fármaco/otros','otros/evento'],textposition:'outside'}],
+    {margin:{t:20,r:10,b:30,l:45},yaxis:{title:'Reportes',type:'log'},font:{family:'Lato'},
+     paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)'},
+    {displayModeBar:false,responsive:true});
+}
+sel.onchange=a2; a2();
+quiz(document.getElementById('qa2'),0,'Hepatozol + Lesión hepática tiene el PRR más alto: muchos reportes del par (a=142) frente a una base relativamente baja del evento en otros fármacos. Es la señal más fuerte del sandbox.');
+</script>
+</body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto B · N1 Leer resultados · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto B · Revisión de literatura · Nivel 1</div>
+<h1>Leer resultados de una búsqueda asistida</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Estás aquí · Nivel 1</span><span class="t">Leer resultados</span><span class="d">Interpretar un lote de literatura ya recuperado y triado.</span></div>
+  <div class="lvlpill l2"><span class="n">Nivel 2</span><span class="t">Filtrar y clasificar</span><span class="d">Aplicar criterios de relevancia.</span></div>
+  <div class="lvlpill l3"><span class="n">Nivel 3</span><span class="t">Diseñar</span><span class="d">Trazar el pipeline completo.</span></div>
+</div>
+<p class="lead">La vigilancia de literatura recupera muchos artículos; solo algunos son relevantes para seguridad. Aquí lees un lote ya recuperado por scraping y clasificado, con la misma lógica de triage que vimos en la Sesión 1.</p>
+
+<div class="callout key"><span class="tag">Conexión con la Sesión 1</span>
+<p>Recuerda la matriz de triage: cada artículo se clasifica por <strong>tipo</strong> (caso, serie, estudio, revisión), <strong>relevancia para FV</strong> y la <strong>acción</strong> que dispara. Un reporte de caso de un evento grave pesa distinto que un ensayo de eficacia.</p></div>
+
+<h2>Lote recuperado</h2>
+<p>14 referencias simuladas de una búsqueda sobre los fármacos del sandbox. La columna <strong>Relevancia FV</strong> es la salida del triage asistido.</p>
+<div id="bTable"></div>
+
+<details class="summary"><summary>¿Cómo se recupera esto? (referencia conceptual, no hay que construirlo)</summary>
+<p>Una búsqueda de literatura programática usa las E-utilities de PubMed o scraping estructurado. El flujo conceptual:</p>
+<div class="code"><span class="c"># Conceptual — recuperación de referencias (no ejecutar en el taller)</span>
+<span class="k">import</span> requests
+r = requests.get(<span class="s">"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"</span>,
+                 params={<span class="s">"db"</span>:<span class="s">"pubmed"</span>, <span class="s">"term"</span>:<span class="s">"Hepatozol AND hepatotoxicity"</span>})
+<span class="c"># luego efetch para títulos/abstracts → clasificar por tipo y relevancia FV</span></div>
+<p>El taller es ejecutivo: lo importante es saber que esto es posible y cómo evaluar su salida, no escribir el scraper.</p></details>
+
+<h2>Lectura guiada</h2>
+<div class="quiz" id="qb1">
+  <div class="q">Tienes tiempo para leer solo 5 de los 14 artículos. ¿Cuáles priorizas?</div>
+  <button class="opt">Los ensayos de eficacia, porque tienen más pacientes.</button>
+  <button class="opt">Los reportes y series de casos de eventos graves (relevancia FV alta).</button>
+  <button class="opt">Los más recientes, sin importar el tipo.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="callout warn"><span class="tag">Entregable de nivel</span>
+<p>Marca los artículos de <strong>relevancia alta</strong> y anota qué señal del Reto A confirmaría o reforzaría cada uno.</p></div>
+
+<div class="pagenav"><a href="retoA-3.html"><div class="dir">Anterior</div><div class="ttl">← Reto A · Nivel 3: Evaluar</div></a><a class="next" href="retoB-2.html"><div class="dir">Siguiente</div><div class="ttl">Nivel 2: Filtrar y clasificar →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+window.LIT = [
+ {id:"PMID-1",titulo:"Lesión hepática aguda asociada a Hepatozol: reporte de caso",tipo:"Caso",pv:"Alta",fuente:"Hepatology Reports"},
+ {id:"PMID-2",titulo:"Eficacia de Hepatozol en hepatopatía crónica: ensayo fase III",tipo:"Ensayo",pv:"Baja",fuente:"J Clin Pharm"},
+ {id:"PMID-3",titulo:"Serie de 7 casos de prolongación QT con Cardiolex",tipo:"Serie",pv:"Alta",fuente:"Cardiac Safety J"},
+ {id:"PMID-4",titulo:"Revisión sistemática de seguridad cardiovascular de Cardiolex",tipo:"Revisión",pv:"Media",fuente:"Drug Safety Rev"},
+ {id:"PMID-5",titulo:"Síndrome serotoninérgico tras combinar Neurofen-X e ISRS",tipo:"Caso",pv:"Alta",fuente:"Neuropharm Letters"},
+ {id:"PMID-6",titulo:"Farmacocinética poblacional de Neurofen-X en adultos",tipo:"Estudio",pv:"Baja",fuente:"Clin Pharmacokinet"},
+ {id:"PMID-7",titulo:"Acidosis láctica fatal en paciente con Gluconil y ERC",tipo:"Caso",pv:"Alta",fuente:"Diabetes Care Rep"},
+ {id:"PMID-8",titulo:"Adherencia a Gluconil en atención primaria",tipo:"Estudio",pv:"Baja",fuente:"Prim Care Diab"},
+ {id:"PMID-9",titulo:"Necrólisis epidérmica tóxica por Dermaclear: dos casos",tipo:"Serie",pv:"Alta",fuente:"Dermatol Safety"},
+ {id:"PMID-10",titulo:"Mecanismo de acción de Dermaclear: revisión preclínica",tipo:"Revisión",pv:"Baja",fuente:"Mol Pharmacol"},
+ {id:"PMID-11",titulo:"Fracturas atípicas de fémur y Osteoval: cohorte retrospectiva",tipo:"Estudio",pv:"Alta",fuente:"Bone J"},
+ {id:"PMID-12",titulo:"Coste-efectividad de Osteoval frente a alternativas",tipo:"Estudio",pv:"Baja",fuente:"Pharmacoeconomics"},
+ {id:"PMID-13",titulo:"Hemorragia digestiva alta asociada a Gastropan: reporte",tipo:"Caso",pv:"Alta",fuente:"GI Safety Rep"},
+ {id:"PMID-14",titulo:"Encuesta de satisfacción de pacientes con Gastropan",tipo:"Otro",pv:"Baja",fuente:"Patient Exp J"}
+];
+
+function chip(pv){const c=pv==='Alta'?'#C0392B':pv==='Media'?'#C27803':'#8a93a8';
+  return `<span style="color:${c};font-weight:700">${pv}</span>`;}
+document.getElementById('bTable').innerHTML=
+ '<table class="dt"><tr><th>ID</th><th>Título</th><th>Tipo</th><th>Relevancia FV</th></tr>'
+ +LIT.map(a=>`<tr><td>${a.id}</td><td>${a.titulo}</td><td>${a.tipo}</td><td>${chip(a.pv)}</td></tr>`).join('')
+ +'</table>';
+quiz(document.getElementById('qb1'),1,'Correcto. En farmacovigilancia, los reportes y series de casos de eventos graves son la fuente más rica de señales, aunque tengan pocos pacientes. La eficacia es otra pregunta.');
+</script>
+</body></html>

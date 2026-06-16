@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · La tabla 2×2 y ROR/PRR · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Nivelación estadística · 2 de 3</div>
+<h1>La tabla 2×2 y las medidas ROR / PRR</h1>
+<p class="lead">Todas las medidas de desproporcionalidad se construyen sobre una sola tabla de contingencia. Si entiendes esta tabla, entiendes el 80% del análisis de señales.</p>
+
+<h2>La tabla de contingencia</h2>
+<p>Cruzamos dos preguntas: ¿es el fármaco de interés?, ¿es el evento de interés? Cada celda es un <strong>conteo de reportes</strong> (no de pacientes).</p>
+
+<table class="dt">
+<tr><th></th><th>Evento de interés</th><th>Otros eventos</th></tr>
+<tr><td><strong>Fármaco de interés</strong></td><td><strong>a</strong> — reportes del par</td><td><strong>b</strong></td></tr>
+<tr><td><strong>Otros fármacos</strong></td><td><strong>c</strong></td><td><strong>d</strong></td></tr>
+</table>
+
+<h2>Calcula tú mismo</h2>
+<p>Ajusta las cuatro celdas y observa cómo cambian las medidas. Fíjate especialmente en el intervalo de confianza del ROR.</p>
+
+<div class="widget">
+  <div class="wtitle">Calculadora 2×2</div>
+  <div class="whelp">a y c son los reportes con el evento; b y d sin él.</div>
+  <div class="ctrl"><label>a (par fármaco–evento)</label><input type="range" id="va" min="1" max="300" value="142"><span class="val" id="vav">142</span></div>
+  <div class="ctrl"><label>b (fármaco, otros eventos)</label><input type="range" id="vb" min="10" max="2000" value="980"><span class="val" id="vbv">980</span></div>
+  <div class="ctrl"><label>c (otros fármacos, evento)</label><input type="range" id="vc" min="10" max="2000" value="310"><span class="val" id="vcv">310</span></div>
+  <div class="statgrid">
+    <div class="stat"><div class="v" id="oRor">—</div><div class="l">ROR</div></div>
+    <div class="stat"><div class="v" id="oCi">—</div><div class="l">IC95% inferior</div></div>
+    <div class="stat"><div class="v" id="oPrr">—</div><div class="l">PRR</div></div>
+    <div class="stat"><div class="v" id="oChi">—</div><div class="l">χ²</div></div>
+  </div>
+  <div id="oFlag" style="font-family:var(--head);font-weight:700;text-align:center;padding:8px;border-radius:8px;margin-top:6px"></div>
+</div>
+
+<h2>Las tres medidas, en palabras</h2>
+<div class="cards c3">
+  <div class="card"><span class="num">1</span><h4>ROR</h4><p>Reporting Odds Ratio = (a·d)/(b·c). Hay señal cuando el <strong>límite inferior</strong> de su IC95% supera 1.</p></div>
+  <div class="card"><span class="num">2</span><h4>PRR</h4><p>Proportional Reporting Ratio. Compara la proporción del evento en el fármaco vs. el resto. Umbral típico ≥ 2.</p></div>
+  <div class="card"><span class="num">3</span><h4>IC</h4><p>Information Component bayesiano (OMS). Hay señal cuando su límite inferior IC025 &gt; 0.</p></div>
+</div>
+
+<div class="callout key"><span class="tag">Por qué importa el intervalo</span>
+<p>Un ROR de 5 calculado con 3 reportes es muy incierto; con 300 reportes es robusto. El <strong>intervalo de confianza</strong> captura esa incertidumbre. Por eso no miramos solo el valor puntual, sino su límite inferior.</p></div>
+
+<div class="quiz" id="q2">
+  <div class="q">El ROR de un par es 6.2, pero su IC95% va de 0.8 a 48. ¿Qué haces?</div>
+  <button class="opt">Lo declaro señal: el ROR es alto.</button>
+  <button class="opt">No lo declaro señal todavía: el IC incluye 1, hay demasiada incertidumbre (pocos reportes).</button>
+  <button class="opt">Lo descarto para siempre.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="pagenav"><a href="stats-1.html"><div class="dir">Anterior</div><div class="ttl">← Del dato a la señal</div></a><a class="next" href="stats-3.html"><div class="dir">Siguiente</div><div class="ttl">Aciertos, errores y umbrales →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+const ids=['va','vb','vc'];
+function rd(id){return +document.getElementById(id).value;}
+function s2(){
+  ['va','vb','vc'].forEach(i=>document.getElementById(i+'v').textContent=rd(i));
+  const a=rd('va'),b=rd('vb'),c=rd('vc'),d=48230-a-b-c;
+  const m=disproportionality(a,b,c,d); m.a=a;
+  document.getElementById('oRor').textContent=m.ror.toFixed(2);
+  document.getElementById('oCi').textContent=m.rorLo.toFixed(2);
+  document.getElementById('oPrr').textContent=m.prr.toFixed(2);
+  document.getElementById('oChi').textContent=m.chi.toFixed(0);
+  const f=document.getElementById('oFlag');
+  if(signalFlag(m)){f.textContent='⚑ Señal candidata (PRR≥2, χ²≥4, a≥3)';f.style.background='#FBECEC';f.style.color='#C0392B';}
+  else{f.textContent='Sin señal por el criterio combinado';f.style.background='#E6F6EF';f.style.color='#0a6b48';}
+}
+ids.forEach(i=>document.getElementById(i).oninput=s2); s2();
+quiz(document.getElementById('q2'),1,'Correcto. Cuando el IC95% incluye 1, el valor puntual no es fiable — casi siempre por pocos reportes. Se mantiene en vigilancia, no se declara señal ni se descarta.');
+</script>
+</body></html>

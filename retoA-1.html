@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto A · N1 Explorar · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto A · Detección de señales · Nivel 1</div>
+<h1>Explorar señales en datos reales</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Estás aquí · Nivel 1</span><span class="t">Explorar</span><span class="d">Leer una tabla de señales ya calculada y decidir qué revisar.</span></div>
+  <div class="lvlpill l2"><span class="n">Nivel 2</span><span class="t">Cuantificar</span><span class="d">Calcular ROR/PRR tú mismo.</span></div>
+  <div class="lvlpill l3"><span class="n">Nivel 3</span><span class="t">Evaluar</span><span class="d">Comparar contra un modelo.</span></div>
+</div>
+<p class="lead">No necesitas calcular nada en este nivel. Te damos una tabla de pares fármaco–evento con sus medidas ya calculadas sobre el sandbox. Tu trabajo es de farmacovigilante: <strong>leer y priorizar</strong>.</p>
+
+<div class="callout key"><span class="tag">Tu misión</span>
+<p>Ordena mentalmente esta lista. ¿Cuáles tres pares revisarías primero? Usa los semáforos como guía, pero recuerda: el número prioriza, no concluye.</p></div>
+
+<h2>Tabla de señales del sandbox</h2>
+<p>Datos simulados, seguros y reproducibles. La columna <strong>Estado</strong> aplica el criterio combinado (PRR≥2, χ²≥4, a≥3).</p>
+<div id="taTable"></div>
+
+<details class="summary"><summary>¿Y con datos reales de openFDA?</summary>
+<p>El mismo análisis se puede correr sobre FAERS vía openFDA. La diferencia es el volumen (millones de reportes) y los sesgos reales (duplicados, notoriedad). El razonamiento de lectura es idéntico al que estás practicando aquí.</p>
+<div class="code"><span class="c"># openFDA devuelve los conteos; el resto es la misma tabla 2×2</span>
+GET https://api.fda.gov/drug/event.json?search=...&count=patient.reaction.reactionmeddrapt.exact</div></details>
+
+<h2>Decisión guiada</h2>
+<div class="quiz" id="qa1">
+  <div class="q">"Hepatozol + Náusea" tiene muchos reportes (a=88) pero PRR&lt;2 y estado "sin señal". ¿Por qué?</div>
+  <button class="opt">La náusea es un evento muy común con casi todos los fármacos, así que no es desproporcionado.</button>
+  <button class="opt">Es un error del cálculo.</button>
+  <button class="opt">Porque la náusea no es grave.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="callout warn"><span class="tag">Entregable de nivel</span>
+<p>Anota en tu canvas los <strong>3 pares</strong> que revisarías primero y una frase de por qué. Eso es exactamente lo que haría un equipo de señales en su reunión semanal.</p></div>
+
+<div class="pagenav"><a href="stats-3.html"><div class="dir">Anterior</div><div class="ttl">← Aciertos, errores y umbrales</div></a><a class="next" href="retoA-2.html"><div class="dir">Siguiente</div><div class="ttl">Nivel 2: Cuantificar →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<script src="data/sandbox.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function row(p){
+  const d=SANDBOX.total_reports-p.a-p.b-p.c;
+  const m=disproportionality(p.a,p.b,p.c,d); m.a=p.a;
+  const sig=signalFlag(m);
+  return `<tr><td><strong>${p.drug}</strong></td><td>${p.event}</td><td>${p.a}</td>
+    <td>${m.prr.toFixed(1)}</td><td>${m.ror.toFixed(1)}</td>
+    <td class="${sig?'tag-sig':'tag-no'}">${sig?'⚑ Señal candidata':'— sin señal'}</td></tr>`;
+}
+const sorted=[...SANDBOX.pairs].sort((x,y)=>{
+  const dx=SANDBOX.total_reports-x.a-x.b-x.c, dy=SANDBOX.total_reports-y.a-y.b-y.c;
+  return disproportionality(y.a,y.b,y.c,dy).prr - disproportionality(x.a,x.b,x.c,dx).prr;});
+document.getElementById('taTable').innerHTML=
+  '<table class="dt"><tr><th>Fármaco</th><th>Evento</th><th>Reportes (a)</th><th>PRR</th><th>ROR</th><th>Estado</th></tr>'
+  +sorted.map(row).join('')+'</table>';
+quiz(document.getElementById('qa1'),0,'Exacto. Los eventos muy frecuentes (náusea, cefalea) aparecen con casi todo, así que no resultan desproporcionados aunque tengan muchos reportes. La desproporcionalidad es relativa, no absoluta.');
+</script>
+</body></html>

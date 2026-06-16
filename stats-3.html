@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Aciertos, errores y umbrales · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Nivelación estadística · 3 de 3</div>
+<h1>Aciertos, errores y umbrales</h1>
+<p class="lead">Aquí está la parte donde la mayoría de los proyectos de IA se ganan o se pierden: no en el modelo, sino en cómo leemos sus aciertos y errores.</p>
+
+<h2>Las cuatro casillas</h2>
+<p>Toda alerta de un sistema de detección cae en una de cuatro categorías al compararla con la verdad:</p>
+<div class="cards c2">
+  <div class="card" style="background:#E6F6EF"><h4 style="color:#0a6b48">Verdadero positivo</h4><p>Había señal y la detectamos. </p></div>
+  <div class="card" style="background:#FEF6E7"><h4 style="color:#C27803">Falso positivo</h4><p>Alertó sin que hubiera señal. Cuesta tiempo de revisión.</p></div>
+  <div class="card" style="background:#FBECEC"><h4 style="color:#C0392B">Falso negativo</h4><p>Había señal real y no alertó. Lo más peligroso en seguridad.</p></div>
+  <div class="card" style="background:#EAF0FF"><h4 style="color:#2B4A9D">Verdadero negativo</h4><p>No había nada y no alertó. </p></div>
+</div>
+
+<h2>Sensibilidad y especificidad</h2>
+<p><strong>Sensibilidad</strong>: de las señales reales, ¿cuántas detecté? Penaliza falsos negativos. <strong>Especificidad</strong>: de los no-eventos, ¿cuántos descarté bien? Penaliza falsos positivos. Mover el umbral sube una y baja la otra.</p>
+
+<div class="widget">
+  <div class="wtitle">El balance del umbral</div>
+  <div class="whelp">Baja el umbral para detectar más (y generar más ruido); súbelo para alertar menos (y arriesgar perder señales).</div>
+  <div class="ctrl"><label>Umbral de alerta</label><input type="range" id="thr" min="1" max="99" value="50"><span class="val" id="thrv">50</span></div>
+  <div class="statgrid">
+    <div class="stat"><div class="v" id="mSens">—</div><div class="l">Sensibilidad</div></div>
+    <div class="stat"><div class="v" id="mSpec">—</div><div class="l">Especificidad</div></div>
+    <div class="stat"><div class="v" id="mFp">—</div><div class="l">Falsas alertas</div></div>
+    <div class="stat"><div class="v" id="mFn">—</div><div class="l">Señales perdidas</div></div>
+  </div>
+  <div id="rocplot" style="height:300px"></div>
+</div>
+
+<div class="callout key"><span class="tag">La decisión no es técnica</span>
+<p>La pregunta que fija el umbral es operativa: <strong>¿qué le cuesta más a tu organización, revisar ruido o perder una señal?</strong> Un equipo pequeño no puede revisar 500 alertas semanales; un evento grave no se puede perder. El umbral vive en esa tensión.</p></div>
+
+<h2>El valor práctico</h2>
+<p>Un modelo con 99% de sensibilidad puede ser inútil si el 95% de sus alertas son ruido. Por eso, además de sensibilidad y especificidad, miramos el <strong>valor predictivo positivo</strong>: de las alertas que emite, ¿cuántas valieron la pena?</p>
+
+<div class="quiz" id="q3">
+  <div class="q">Tu equipo solo puede revisar 20 alertas por semana. El modelo genera 200, de las cuales 8 son señales reales. ¿Qué ajuste tiene más sentido?</div>
+  <button class="opt">Bajar el umbral para no perder ninguna señal.</button>
+  <button class="opt">Subir el umbral para priorizar las alertas más fuertes y caber en la capacidad de revisión.</button>
+  <button class="opt">Revisar las 200 igual; la capacidad no importa.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="pagenav"><a href="stats-2.html"><div class="dir">Anterior</div><div class="ttl">← La tabla 2×2 y ROR/PRR</div></a><a class="next" href="retoA-1.html"><div class="dir">Siguiente</div><div class="ttl">Reto A · Nivel 1: Explorar →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+const thr=document.getElementById('thr'),thrv=document.getElementById('thrv');
+function s3(){
+  const t=+thr.value; thrv.textContent=t;
+  // sensibilidad cae con umbral alto; especificidad sube. curvas logísticas suaves
+  const sens=1/(1+Math.exp((t-45)/9));
+  const spec=1/(1+Math.exp((55-t)/9));
+  const P=8,N=192; // 8 señales, 192 no-señales (de stats anterior)
+  const fn=Math.round(P*(1-sens)), fp=Math.round(N*(1-spec));
+  document.getElementById('mSens').textContent=(sens*100).toFixed(0)+'%';
+  document.getElementById('mSpec').textContent=(spec*100).toFixed(0)+'%';
+  document.getElementById('mFp').textContent=fp;
+  document.getElementById('mFn').textContent=fn;
+  // ROC-ish curve
+  const xs=[],ys=[];
+  for(let u=1;u<=99;u++){const se=1/(1+Math.exp((u-45)/9));const sp=1/(1+Math.exp((55-u)/9));xs.push(1-sp);ys.push(se);}
+  PLOT('rocplot',[
+    {x:xs,y:ys,mode:'lines',line:{color:'#2B4A9D',width:3},name:'Curva ROC'},
+    {x:[1-spec],y:[sens],mode:'markers',marker:{color:'#5271FF',size:13},name:'Umbral actual'}
+  ],{margin:{t:10,r:10,b:42,l:48},xaxis:{title:'1 − especificidad (falsas alertas)',range:[0,1]},
+     yaxis:{title:'Sensibilidad',range:[0,1]},font:{family:'Lato'},showlegend:false,
+     paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)'},
+    {displayModeBar:false,responsive:true});
+}
+thr.oninput=s3; s3();
+quiz(document.getElementById('q3'),1,'Correcto. Con capacidad limitada, conviene subir el umbral para que las pocas alertas que revisas sean las más informativas. Es la decisión operativa de la que hablamos en la sesión.');
+</script>
+</body></html>

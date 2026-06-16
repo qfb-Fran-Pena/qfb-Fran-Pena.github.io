@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma · Taller IA en Farmacovigilancia — Sesión 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+
+  <!-- SIDEBAR (shared) -->
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec">
+      <h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a>
+    </nav>
+    <nav class="nav-sec">
+      <h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a>
+    </nav>
+    <nav class="nav-sec">
+      <h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a>
+    </nav>
+    <nav class="nav-sec">
+      <h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="hero">
+      <div class="sq"></div><div class="sq2"></div>
+      <div class="eyebrow">Asociación Mexicana de Farmacovigilancia</div>
+      <h1>De los datos a la implementación</h1>
+      <p>Plataforma de nivelación estadística y retos gamificados para la Sesión 2 del taller de IA aplicada en farmacovigilancia.</p>
+      <div class="chips">
+        <span class="chip">openFDA / FAERS</span>
+        <span class="chip">ROR · PRR · IC</span>
+        <span class="chip">Modelos supervisados</span>
+        <span class="chip">Scraping de literatura</span>
+      </div>
+    </div>
+
+    <p class="lead">Este sitio acompaña la sesión presencial. Tiene dos propósitos: ponerte al día con la estadística mínima para entender la detección de señales, y darte dos retos prácticos por niveles para el mini-hackatón.</p>
+
+    <div class="callout key">
+      <span class="tag">Enfoque del taller</span>
+      <p>El objetivo es <strong>ejecutivo</strong>: que sepas que estas herramientas existen y cómo evaluarlas, no que las construyas desde cero. Por eso cada reto tiene tres niveles — empieza donde te sientas cómodo y sube si quieres.</p>
+    </div>
+
+    <h2>Qué encontrarás aquí</h2>
+    <div class="cards c2">
+      <div class="card"><h4>Nivelación estadística</h4><p>Tres lecturas cortas e interactivas que construyen la intuición: qué es una señal, cómo se mide la desproporcionalidad y cómo se interpretan aciertos y errores. Con gráficos que puedes mover.</p></div>
+      <div class="card"><h4>Retos por niveles</h4><p>Dos tracks — detección de señales y revisión de literatura — cada uno en tres niveles de complejidad. Trabajas sobre un dataset real (openFDA) y un sandbox preparado y seguro.</p></div>
+    </div>
+
+    <h2>Cómo está organizado cada reto</h2>
+    <div class="levelbar">
+      <div class="lvlpill l1"><span class="n">Nivel 1</span><span class="t">Explorar</span><span class="d">Leer y entender resultados ya calculados. Sin matemáticas.</span></div>
+      <div class="lvlpill l2"><span class="n">Nivel 2</span><span class="t">Cuantificar</span><span class="d">Mover parámetros y leer métricas (ROR, PRR, sensibilidad).</span></div>
+      <div class="lvlpill l3"><span class="n">Nivel 3</span><span class="t">Proponer</span><span class="d">Diseñar el flujo completo con control y métrica de valor.</span></div>
+    </div>
+
+    <div class="callout warn">
+      <span class="tag">Regla del taller</span>
+      <p>Todo el trabajo se hace con <strong>datos públicos o simulados</strong>. Nunca usamos datos identificables de pacientes ni documentos internos. Los números del sandbox son ficticios y sirven solo para aprender.</p>
+    </div>
+
+    <h2>Por dónde empezar</h2>
+    <p>Si vienes a repasar estadística, empieza por <a href="stats-1.html">Del dato a la señal</a>. Si ya tienes la base y quieres ir directo al hackatón, salta al <a href="retoA-1.html">Reto A, Nivel 1</a>.</p>
+
+    <div class="pagenav">
+      <span></span>
+      <a class="next" href="stats-1.html"><div class="dir">Siguiente</div><div class="ttl">1 · Del dato a la señal →</div></a>
+    </div>
+  </main>
+
+  <aside class="toc" id="toc"></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

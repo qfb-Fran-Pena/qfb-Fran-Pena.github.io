@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto A · N3 Evaluar · Taller IA-FV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+</head><body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div>
+      <div class="logo"><b>AM</b><i>FV</i></div>
+      <div class="sub">Taller IA · Sesión 2</div>
+    </div></div>
+    <nav class="nav-sec"><h4>Inicio</h4>
+      <a href="index.html">Bienvenida y cómo usar</a></nav>
+    <nav class="nav-sec"><h4>Nivelación estadística</h4>
+      <a href="stats-1.html">1 · Del dato a la señal</a>
+      <a href="stats-2.html">2 · La tabla 2×2 y ROR/PRR</a>
+      <a href="stats-3.html">3 · Aciertos, errores y umbrales</a></nav>
+    <nav class="nav-sec"><h4>Reto A · Detección de señales</h4>
+      <a href="retoA-1.html"><span class="lvl">N1</span>Explorar</a>
+      <a href="retoA-2.html"><span class="lvl">N2</span>Cuantificar</a>
+      <a href="retoA-3.html"><span class="lvl">N3</span>Evaluar</a></nav>
+    <nav class="nav-sec"><h4>Reto B · Revisión de literatura</h4>
+      <a href="retoB-1.html"><span class="lvl">N1</span>Leer resultados</a>
+      <a href="retoB-2.html"><span class="lvl">N2</span>Filtrar y clasificar</a>
+      <a href="retoB-3.html"><span class="lvl">N3</span>Diseñar el pipeline</a></nav>
+  </aside>
+  <main class="content">
+
+<div class="eyebrow">Reto A · Detección de señales · Nivel 3</div>
+<h1>Evaluar: regla vs. modelo</h1>
+<div class="levelbar">
+  <div class="lvlpill l1"><span class="n">Nivel 1</span><span class="t">Explorar</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l2"><span class="n">Nivel 2</span><span class="t">Cuantificar</span><span class="d">Completado.</span></div>
+  <div class="lvlpill l3"><span class="n">Estás aquí · Nivel 3</span><span class="t">Evaluar</span><span class="d">Comparar la regla fija contra un modelo y medir aciertos.</span></div>
+</div>
+<p class="lead">El nivel ejecutivo. Comparamos dos enfoques de priorización contra la "verdad conocida" del sandbox, y decidimos cuál implementarías — con su control y su métrica de valor.</p>
+
+<h2>Regla fija contra modelo</h2>
+<p>La <strong>regla</strong> marca señal con PRR≥2, χ²≥4, a≥3. El <strong>modelo</strong> (simulado) combina varias señales y permite mover un umbral de confianza. Mueve el umbral y observa cómo cambian aciertos y errores frente a la verdad conocida.</p>
+
+<div class="widget">
+  <div class="wtitle">Matriz de confusión en vivo</div>
+  <div class="whelp">El sandbox tiene 20 pares etiquetados. Mueve el umbral del modelo.</div>
+  <div class="ctrl"><label>Umbral del modelo</label><input type="range" id="a3thr" min="10" max="95" value="50"><span class="val" id="a3thrv">50</span></div>
+  <div id="a3grid" class="statgrid"></div>
+  <div id="a3cm" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div>
+</div>
+
+<h2>Diseña el flujo (entregable principal)</h2>
+<p>Este es el corazón del mini-hackatón. Completa el flujo para tu organización:</p>
+<div class="cards c2">
+  <div class="card"><span class="num">1</span><h4>Entrada</h4><p>¿openFDA, sandbox o tu base interna? ¿Con qué periodicidad?</p></div>
+  <div class="card"><span class="num">2</span><h4>Procesamiento</h4><p>¿Regla fija (transparente) o modelo (más fino, menos explicable)?</p></div>
+  <div class="card"><span class="num">3</span><h4>Control</h4><p>¿Quién revisa cada alerta? ¿Con qué evidencia se documenta?</p></div>
+  <div class="card"><span class="num">4</span><h4>Valor</h4><p>¿Cómo medirías el beneficio: tiempo ahorrado, señales no perdidas, alertas revisables por semana?</p></div>
+</div>
+
+<div class="callout key"><span class="tag">Pregunta de cierre del reto</span>
+<p>¿En qué punto del flujo una persona puede <strong>explicar y defender</strong> cada resultado? Si no existe ese punto, el flujo no está listo para implementarse.</p></div>
+
+<div class="quiz" id="qa3">
+  <div class="q">Tu organización valora la transparencia ante la autoridad regulatoria por encima de la máxima sensibilidad. ¿Qué eliges?</div>
+  <button class="opt">El modelo, siempre es mejor.</button>
+  <button class="opt">La regla fija: es explicable y auditable, aunque pierda algo de finura.</button>
+  <button class="opt">Ninguno; mejor revisar todo a mano.</button>
+  <div class="fb"></div>
+</div>
+
+<div class="pagenav"><a href="retoA-2.html"><div class="dir">Anterior</div><div class="ttl">← Nivel 2: Cuantificar</div></a><a class="next" href="retoB-1.html"><div class="dir">Siguiente</div><div class="ttl">Reto B · Nivel 1: Leer resultados →</div></a></div>
+
+  </main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<script src="data/sandbox.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const thr=document.getElementById('a3thr'),thrv=document.getElementById('a3thrv');
+// asignar score simulado a cada par (correlacionado con known + ruido determinista)
+const scored=SANDBOX.pairs.map((p,i)=>{
+  const d=SANDBOX.total_reports-p.a-p.b-p.c;
+  const m=disproportionality(p.a,p.b,p.c,d);
+  let s=20+ (p.known?45:0) + Math.min(30,m.prr*4) - (i%3)*5;
+  s=Math.max(5,Math.min(95,s));
+  return {...p,score:s};
+});
+function a3(){
+  const t=+thr.value; thrv.textContent=t;
+  let tp=0,fp=0,fn=0,tn=0;
+  scored.forEach(p=>{const alert=p.score>=t;
+    if(alert&&p.known)tp++; else if(alert&&!p.known)fp++;
+    else if(!alert&&p.known)fn++; else tn++;});
+  const sens=tp+fn?tp/(tp+fn):0, spec=tn+fp?tn/(tn+fp):0, vpp=tp+fp?tp/(tp+fp):0;
+  document.getElementById('a3grid').innerHTML=
+    `<div class="stat"><div class="v">${(sens*100).toFixed(0)}%</div><div class="l">Sensibilidad</div></div>
+     <div class="stat"><div class="v">${(spec*100).toFixed(0)}%</div><div class="l">Especificidad</div></div>
+     <div class="stat"><div class="v">${(vpp*100).toFixed(0)}%</div><div class="l">Valor predictivo +</div></div>`;
+  const cell=(t,n,c)=>`<div style="background:${c};border-radius:8px;padding:14px;text-align:center">
+     <div style="font-family:var(--head);font-weight:800;font-size:26px;color:#fff">${n}</div>
+     <div style="font-size:11px;color:#fff;opacity:.9">${t}</div></div>`;
+  document.getElementById('a3cm').innerHTML=
+    cell('Verdadero positivo',tp,'#0E9F6E')+cell('Falso positivo',fp,'#C27803')
+   +cell('Falso negativo',fn,'#C0392B')+cell('Verdadero negativo',tn,'#2B4A9D');
+}
+thr.oninput=a3; a3();
+quiz(document.getElementById('qa3'),1,'Correcto. Cuando la explicabilidad ante la autoridad pesa más que la sensibilidad marginal, la regla fija (ROR/PRR con umbrales documentados) suele ser la opción defendible. Es una decisión de gobernanza, no de exactitud.');
+</script>
+</body></html>
